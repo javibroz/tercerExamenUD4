@@ -6,6 +6,8 @@ error_reporting(E_ALL);
 session_start();
 
 $_SESSION['csrf_login']= bin2hex(random_bytes(32));
+$mensaxeErro = $_SESSION['mensaxeErro']?? '';
+
 
 
 
@@ -21,6 +23,7 @@ $_SESSION['csrf_login']= bin2hex(random_bytes(32));
     <title>Document</title>
 </head>
 <body>
+    <p style="color:red"><?= htmlspecialchars($mensaxeErro) ?>  </p>
  <form action="procesar_login.php" method="post">
 
     <input type="hidden" name="csrf" value="<?= $_SESSION['csrf_login']?>">
